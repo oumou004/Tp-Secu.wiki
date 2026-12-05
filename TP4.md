@@ -6,8 +6,12 @@ J'ai intercepté la requête de connexion avec Burp Suite et modifié le champ e
 
 **Défense :** utiliser des requêtes paramétrées, pour que la saisie de l'utilisateur soit toujours traitée comme une donnée et jamais comme du code SQL.
 
-![Requête de connexion normale interceptée](mission1-1.png)
-![Requête modifiée avec l'injection et réponse umail admin](mission1-2.png)
+![Requête de connexion normale interceptée]
+<img width="1040" height="933" alt="mission1-1" src="https://github.com/user-attachments/assets/0ff8a1cd-d54d-4a8f-8769-cd4ba8d5327b" />
+
+![Requête modifiée avec l'injection et réponse umail admin]
+<img width="1040" height="933" alt="mission1-2" src="https://github.com/user-attachments/assets/ea1c828f-3fbd-4e75-9063-9a3cbd9d30fd" />
+
 ![Page d'administration accessible après connexion](mission1-3.png)
 
 ## Mission 2 — Extraire des données via UNION SELECT
