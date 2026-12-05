@@ -1,0 +1,1 @@
+[/home/oumou/Téléchargements/TP6-wiki/TP6-Exploitation-Post-Exploitation.md](url)
