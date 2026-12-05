@@ -30,9 +30,15 @@ Erreur SQL révélant la requête complète avec apple'
 ORDER BY 10 réussi (200 OK)
 <img width="1010" height="966" alt="mission2-2" src="https://github.com/user-attachments/assets/74af3480-7030-484d-bcc3-cf4f8013e0f3" />
 
-![ORDER BY 11 en erreur (hors limite)](mission2-3.png)
-![UNION SELECT montrant la correspondance des colonnes](mission2-4.png)
-![UNION SELECT final avec les emails et mots de passe extraits](mission2-5.png)
+ORDER BY 11 en erreur (hors limite)
+<img width="1010" height="966" alt="mission2-3" src="https://github.com/user-attachments/assets/f008e77b-49ac-4f60-a304-88bcbf99d841" />
+
+UNION SELECT montrant la correspondance des colonnes
+<img width="1010" height="966" alt="mission2-4" src="https://github.com/user-attachments/assets/e6cbe102-1dd0-424d-bce7-91a7e8f953c9" />
+
+UNION SELECT final avec les emails et mots de passe extraits
+<img width="1010" height="966" alt="mission2-5" src="https://github.com/user-attachments/assets/4bad5726-b00f-48b0-a7da-8981153873e9" />
+
 
 ## Mission 3 — XSS (partie DOM XSS réalisée)
 
@@ -40,6 +46,7 @@ J'ai tapé `<iframe src="javascript:alert('xss')">` dans la barre de recherche, 
 
 **Défense :** encoder la sortie selon le contexte (HTML, attribut, JavaScript), pour que le texte saisi reste toujours du texte affiché et jamais du code exécuté.
 
-![Pop-up "xss" affichée après la recherche](mission3-1.png)
+Pop-up "xss" affichée après la recherche
+<img width="1010" height="966" alt="mission3-1" src="https://github.com/user-attachments/assets/bb4bae52-3402-419a-ad90-b40ec95b8386" />
 
-*(La suite de la Mission 3 — XSS stockée visible par l'administrateur — et la finale BeEF seront complétées dans un second temps.)*
+
