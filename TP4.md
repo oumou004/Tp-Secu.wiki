@@ -6,13 +6,15 @@ J'ai intercepté la requête de connexion avec Burp Suite et modifié le champ e
 
 **Défense :** utiliser des requêtes paramétrées, pour que la saisie de l'utilisateur soit toujours traitée comme une donnée et jamais comme du code SQL.
 
-![Requête de connexion normale interceptée]
+Requête de connexion normale interceptée
 <img width="1040" height="933" alt="mission1-1" src="https://github.com/user-attachments/assets/0ff8a1cd-d54d-4a8f-8769-cd4ba8d5327b" />
 
-![Requête modifiée avec l'injection et réponse umail admin]
+Requête modifiée avec l'injection et réponse umail admin
 <img width="1040" height="933" alt="mission1-2" src="https://github.com/user-attachments/assets/ea1c828f-3fbd-4e75-9063-9a3cbd9d30fd" />
 
-![Page d'administration accessible après connexion](mission1-3.png)
+Page d'administration accessible après connexion
+<img width="1040" height="933" alt="mission1-3" src="https://github.com/user-attachments/assets/fdf40167-ece2-48c8-b3a5-73e06be5bcb8" />
+
 
 ## Mission 2 — Extraire des données via UNION SELECT
 
@@ -22,8 +24,12 @@ Avec cette information, j'ai construit un `UNION SELECT` pour faire apparaître 
 
 **Défense :** la même qu'en Mission 1 (requêtes paramétrées), et en plus des messages d'erreur qui ne révèlent jamais la structure interne de la base de données.
 
-![Erreur SQL révélant la requête complète avec apple'](mission2-1.png)
-![ORDER BY 10 réussi (200 OK)](mission2-2.png)
+Erreur SQL révélant la requête complète avec apple'
+<img width="1010" height="966" alt="mission2-1" src="https://github.com/user-attachments/assets/85628cda-1811-4979-9b5b-174cadeeb035" />
+
+ORDER BY 10 réussi (200 OK)
+<img width="1010" height="966" alt="mission2-2" src="https://github.com/user-attachments/assets/74af3480-7030-484d-bcc3-cf4f8013e0f3" />
+
 ![ORDER BY 11 en erreur (hors limite)](mission2-3.png)
 ![UNION SELECT montrant la correspondance des colonnes](mission2-4.png)
 ![UNION SELECT final avec les emails et mots de passe extraits](mission2-5.png)
