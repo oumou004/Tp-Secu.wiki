@@ -12,7 +12,8 @@
 - Confirmation de la version via la console web (`localhost:28161`, `admin`/`admin` → *Manage ActiveMQ broker*).
 - Recherche de la CVE : **CVE-2023-46604**, listée au catalogue **KEV** de la CISA comme activement exploitée par des ransomwares (HelloKitty, TellYouThePass), score **CVSS 9.8–10.0 (Critique)** sur la fiche NVD.
 
-📸 GLISSE ICI : mission0-1-version-activemq.png
+<img width="1100" height="1190" alt="mission0-1-version-activemq" src="https://github.com/user-attachments/assets/d1d44f34-c248-45ec-9a53-e5e2fe3fc841" />
+
 
 📸 GLISSE ICI : mission0-2-kev-ransomware.png
 
