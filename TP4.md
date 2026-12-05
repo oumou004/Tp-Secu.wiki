@@ -1,0 +1,35 @@
+# TP4 — Sécurité web : SQL Injection & XSS (OWASP Juice Shop)
+
+## Mission 1 — Connexion admin sans mot de passe
+
+J'ai intercepté la requête de connexion avec Burp Suite et modifié le champ email pour y injecter du SQL : `admin@juice-sh.op'--`. L'apostrophe casse la requête SQL du serveur, et `--` commente tout ce qui suit, donc la vérification du mot de passe n'a jamais lieu. Le serveur m'a répondu avec le compte admin (`umail: admin@juice-sh.op`), et j'ai pu accéder à `/#/administration`.
+
+**Défense :** utiliser des requêtes paramétrées, pour que la saisie de l'utilisateur soit toujours traitée comme une donnée et jamais comme du code SQL.
+
+![Requête de connexion normale interceptée](mission1-1.png)
+![Requête modifiée avec l'injection et réponse umail admin](mission1-2.png)
+![Page d'administration accessible après connexion](mission1-3.png)
+
+## Mission 2 — Extraire des données via UNION SELECT
+
+J'ai utilisé le champ de recherche de produits pour injecter du SQL. D'abord, une apostrophe seule (`apple'`) a provoqué une erreur SQL qui m'a révélé la requête complète du serveur. Ensuite, avec `ORDER BY`, j'ai testé différents nombres de colonnes jusqu'à trouver la limite exacte : la table `Products` a 10 colonnes (`ORDER BY 10` fonctionne, `ORDER BY 11` donne une erreur).
+
+Avec cette information, j'ai construit un `UNION SELECT` pour faire apparaître des données de la table `Users` à la place des résultats de recherche normaux, et j'ai obtenu la liste des emails et mots de passe hachés de tous les utilisateurs de la boutique.
+
+**Défense :** la même qu'en Mission 1 (requêtes paramétrées), et en plus des messages d'erreur qui ne révèlent jamais la structure interne de la base de données.
+
+![Erreur SQL révélant la requête complète avec apple'](mission2-1.png)
+![ORDER BY 10 réussi (200 OK)](mission2-2.png)
+![ORDER BY 11 en erreur (hors limite)](mission2-3.png)
+![UNION SELECT montrant la correspondance des colonnes](mission2-4.png)
+![UNION SELECT final avec les emails et mots de passe extraits](mission2-5.png)
+
+## Mission 3 — XSS (partie DOM XSS réalisée)
+
+J'ai tapé `<iframe src="javascript:alert('xss')">` dans la barre de recherche, et une pop-up JavaScript s'est affichée. Cela prouve qu'une donnée que je saisis moi-même peut être réinjectée telle quelle dans la page et exécutée comme du code par le navigateur, sans aucune vérification.
+
+**Défense :** encoder la sortie selon le contexte (HTML, attribut, JavaScript), pour que le texte saisi reste toujours du texte affiché et jamais du code exécuté.
+
+![Pop-up "xss" affichée après la recherche](mission3-1.png)
+
+*(La suite de la Mission 3 — XSS stockée visible par l'administrateur — et la finale BeEF seront complétées dans un second temps.)*
