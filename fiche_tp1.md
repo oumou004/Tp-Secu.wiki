@@ -23,14 +23,14 @@
 17	Autoindex activé sur /files/ → tout le dossier est listé publiquement	http://localhost:8080/files/	navigation directe	Fuite
 | 18 | QR code Wi-Fi invités ACME-Guest, WPA | files/qr.png | zbarimg | Fuite |
 
-| 19 | Messagerie ephec.be hébergée sur Microsoft 365 (MX → ephec-be.mail.protection.outlook.com) | dig MX | dig ephec.be MX +short | Fuite (infrastructure) |
-| 20 | SPF révèle des outils tiers utilisés par ephec.be : emailing (ymlp.com, monarobase.net, emailsignatures365.com), vérifications (Google, Adobe, Hotjar) | dig TXT | dig ephec.be TXT +short | Fuite (infrastructure) |
-| 21 | Sous-domaines intéressants via crt.sh : moodleadmin.ephec.be, dev.ephec.be, wiki.ephec.be, ticket.ephec.be, ravada.ephec.be | crt.sh | recherche crt.sh?q=ephec.be | Fuite (infrastructure) |
-| 22 | Documents PDF publics indexés par Google (plans de cours, fiches formation) sur ephec.be/sites/default/files/ | Google dork site:ephec.be filetype:pdf | recherche Google | Fuite (indexation) |
-| 23 | site:ephec.be intitle:"index of" révèle cedoc.ephec.be (catalogue du centre de documentation) | Google dork | recherche Google | Fuite (indexation) |
-| 24 | site:ephec.be inurl:login — aucun résultat (pas de portail de connexion indexé par Google) | Google dork | recherche Google | Rien trouvé |
-
-
+<table>
+<tr><td>19</td><td>Messagerie ephec.be hébergée sur Microsoft 365 (MX → ephec-be.mail.protection.outlook.com)</td><td>dig MX</td><td>dig ephec.be MX +short</td><td>Fuite (infrastructure)</td></tr>
+<tr><td>20</td><td>SPF révèle des outils tiers utilisés par ephec.be : emailing (ymlp.com, monarobase.net, emailsignatures365.com), vérifications (Google, Adobe, Hotjar)</td><td>dig TXT</td><td>dig ephec.be TXT +short</td><td>Fuite (infrastructure)</td></tr>
+<tr><td>21</td><td>Sous-domaines intéressants via crt.sh : moodleadmin.ephec.be, dev.ephec.be, wiki.ephec.be, ticket.ephec.be, ravada.ephec.be</td><td>crt.sh</td><td>recherche crt.sh?q=ephec.be</td><td>Fuite (infrastructure)</td></tr>
+<tr><td>22</td><td>Documents PDF publics indexés par Google (plans de cours, fiches formation) sur ephec.be/sites/default/files/</td><td>Google dork site:ephec.be filetype:pdf</td><td>recherche Google</td><td>Fuite (indexation)</td></tr>
+<tr><td>23</td><td>site:ephec.be intitle:"index of" révèle cedoc.ephec.be (catalogue du centre de documentation)</td><td>Google dork</td><td>recherche Google</td><td>Fuite (indexation)</td></tr>
+<tr><td>24</td><td>site:ephec.be inurl:login — aucun résultat (pas de portail de connexion indexé par Google)</td><td>Google dork</td><td>recherche Google</td><td>Rien trouvé</td></tr>
+</table>
 ## Flags
 
 | # | Flag | Où | Comment |
