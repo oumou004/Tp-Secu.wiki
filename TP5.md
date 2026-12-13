@@ -51,8 +51,3 @@ a accepté ce champ sans le vérifier, et mon nouveau compte est devenu administ
 envoyés par le client. Un champ sensible comme `role` doit être fixé côté serveur, jamais lu depuis 
 la requête — on utilise une liste blanche des champs acceptés à l'inscription.
 
-## Mission 3 — Passer une commande qui vous enrichit
-
-Pas encore faite (manque de temps en séance) : il s'agit de modifier dans Burp la quantité d'un 
-article en valeur négative pour obtenir un total de commande négatif, révélant une faille de 
-logique métier (l'API ne vérifie pas que la quantité ou le total ont un sens).
