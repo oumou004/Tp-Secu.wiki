@@ -51,3 +51,30 @@ a accepté ce champ sans le vérifier, et mon nouveau compte est devenu administ
 envoyés par le client. Un champ sensible comme `role` doit être fixé côté serveur, jamais lu depuis 
 la requête — on utilise une liste blanche des champs acceptés à l'inscription.
 
+## Mission 3 — Passer une commande qui vous enrichit
+
+Après avoir ajouté un produit au panier, j'ai intercepté avec Burp Suite la requête qui modifie la 
+quantité d'un article (`PUT /api/BasketItems/9`), envoyée dans Repeater. J'ai remplacé la quantité 
+par `-100` et envoyé la requête : le serveur l'a acceptée sans broncher (`"status":"success"`).
+
+
+<img width="987" height="664" alt="mission3-1(1)" src="https://github.com/user-attachments/assets/d879c80e-5341-4b06-ab18-a6d628393eb9" />
+
+
+En retournant sur le site, l'icône du panier affichait déjà un nombre négatif d'articles.
+
+
+<img width="961" height="253" alt="mission3-2" src="https://github.com/user-attachments/assets/c62017bc-5eac-483d-85c7-1001ab1d5787" />
+
+
+En passant la commande, le total est devenu négatif et le flag s'est affiché : **Payback Time 
+(Place an order that makes you rich.)**.
+
+
+<img width="963" height="759" alt="mission3-3" src="https://github.com/user-attachments/assets/0a7c7f2a-3679-4d74-838f-b56ce91fef48" />
+
+
+**Défense (A06 Insecure Design)** : l'application vérifie seulement que la quantité envoyée est un 
+nombre, pas qu'elle a un sens métier. Il faut valider côté serveur que la quantité est positive et 
+que le total final ne peut jamais être négatif. Ce n'est pas un oubli d'échappement, c'est un défaut 
+de conception.
