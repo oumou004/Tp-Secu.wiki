@@ -95,7 +95,7 @@ Une parade qui aurait quand même **vu** ce scan existe dans la tactique **Detec
 
 En mai 2021, Colonial Pipeline — un des plus grands oléoducs de carburant des États-Unis — est frappé par le ransomware **DarkSide**. Les attaquants sont entrés par un **compte VPN qui ne servait plus**, avec un **mot de passe compromis**, et **sans authentification à deux facteurs (MFA)**. Une fois à l'intérieur, ils ont **chiffré l'informatique de gestion**. Par précaution, l'entreprise a arrêté l'oléoduc pendant 5 jours et payé une rançon d'environ 4,4 millions de dollars.
 
-## Étape 1 — Mes 4 parades
+## Étape 1: Mes 4 parades
 
 Voici 4 parades (protections) qui auraient arrêté ou ralenti l'attaque, réparties dans plusieurs tactiques D3FEND.
 
@@ -119,7 +119,7 @@ Voici 4 parades (protections) qui auraient arrêté ou ralenti l'attaque, répar
 
 **La MFA.** C'est la réponse à la question "qu'est-ce qui aurait rendu le mot de passe volé inutile ?". Avec la MFA, connaître le mot de passe ne suffit plus : il faut aussi le deuxième facteur, que le pirate n'a pas. L'entrée est bloquée dès le départ.
 
-## Étape 2 — Comparaison avec l'analyse de MITRE
+## Étape 2:Comparaison avec l'analyse de MITRE
 
 J'ai ouvert le graphe officiel de MITRE (page D3FEND for OT → « Colonial Pipeline Incident »). La ligne rose représente le déroulé de l'attaque (vol d'identifiants → mot de passe compromis → accès VPN / External Remote Services → fichier malveillant → chiffrement → arrêt de l'oléoduc). Les cases bleues sont les parades.
 
