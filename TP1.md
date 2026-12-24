@@ -1,16 +1,16 @@
-# TP1 — OSINT : ACME-BE
+# TP1: OSINT : ACME-BE
 
 Pour ce TP, on devait faire de la reconnaissance (OSINT) sur une fausse entreprise, ACME-BE, 
 pour comprendre comment un fraudeur rassemble des informations avant une attaque de phishing, 
 sans jamais rien pirater.
 
 [fiche_TP1](https://github.com/oumou004/Tp-Secu/wiki/fiche_tp1)
-## Mission 0 — Lancer la cible
+## Mission 0: Lancer la cible
 
 J'ai cloné le dépôt du cours puis lancé le site ACME-BE en local avec Docker (`docker compose up -d` 
 dans le dossier `TP1-osint/cible`), accessible sur `http://localhost:8080`.
 
-## Mission 1 — La vitrine (flags 1 et 2)
+## Mission 1: La vitrine (flags 1 et 2)
 
 En regardant le code source de la page d'accueil, j'ai trouvé un commentaire HTML oublié 
 par erreur qui contient un flag et qui révèle l'existence d'un dossier caché `/interne-old/`.
@@ -31,7 +31,7 @@ la session Windows, et que la double authentification (MFA) n'est pas encore act
 indication pour les moteurs de recherche et pas une vraie protection d'accès. Il faudrait soit 
 supprimer ce dossier, soit le protéger par une authentification réelle.
 
-## Mission 2 — Les fichiers parlent (flags 3, 4, 9)
+## Mission 2:  Les fichiers parlent (flags 3, 4, 9)
 
 La page d'accueil pointait vers une médiathèque (`/files/`), qui s'est révélée être un dossier 
 avec listing ouvert (autoindex), listant tous les fichiers publics de l'entreprise.
@@ -51,7 +51,7 @@ réel de plusieurs documents (révélant par exemple le nom d'utilisateur Window
 **Défense** : il faudrait nettoyer les métadonnées des fichiers avant publication (avec un outil 
 comme `mat2`) et désactiver le listing automatique des dossiers sur le serveur web.
 
-## Mission 3 — Les fichiers qui mentent (flags 6, 7, 8)
+## Mission 3: Les fichiers qui mentent (flags 6, 7, 8)
 
 Trois fichiers n'étaient pas ce qu'ils semblaient être. Un fichier texte contenait une chaîne 
 encodée en base64 (pas chiffrée, juste encodée — donc lisible par n'importe qui qui sait la décoder). 
@@ -78,7 +78,7 @@ site, et des Google dorks pour retrouver des PDF publics indexés.
 ses enregistrements DNS, ses certificats et les moteurs de recherche — il faut en avoir conscience 
 avant de les rendre publics.
 
-## Mission 5 — Le profil de la cible
+## Mission 5:Le profil de la cible
 
 En rassemblant toutes les informations trouvées (qui dirige, qui paie les factures, le format des 
 e-mails, les absences du dirigeant, les détails internes trouvés dans la fuite), j'ai construit le 
