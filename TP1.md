@@ -1,4 +1,4 @@
-# TP1: OSINT : ACME-BE
+# TP1. OSINT : ACME-BE
 
 Pour ce TP, on devait faire de la reconnaissance (OSINT) sur une fausse entreprise, ACME-BE, 
 pour comprendre comment un fraudeur rassemble des informations avant une attaque de phishing, 
