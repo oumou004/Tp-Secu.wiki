@@ -1,4 +1,4 @@
-# TP7 · Mission 1 — Lire une capture réseau comme un défenseur
+# TP7 · Mission 1: Lire une capture réseau comme un défenseur
 
 
 ## Vérification du fichier avant de l'ouvrir
@@ -6,7 +6,7 @@
 Avant d'ouvrir la capture, j'ai vérifié son empreinte SHA-256 avec le script fourni :
 
 ```
-bash TP7-blueteam-detection-forensic/ressources/traces.sh
+bash TP7_blueteam-detection-forensic/ressources/traces.sh
 ```
 
 Le script m'a répondu `OK ... (empreinte vérifiée)`. Cela prouve que j'ai exactement le même fichier que celui attendu (un seul bit modifié changerait toute l'empreinte). Attention : cela prouve seulement que c'est le même fichier que celui qui a servi au calcul, pas qu'il vient de l'auteur d'origine — pour ça, il faudrait que l'empreinte vienne de l'auteur lui-même.
@@ -89,7 +89,7 @@ C'est une **limite de D3FEND** à retenir : il relie une attaque à ses parades 
 Une parade qui aurait quand même **vu** ce scan existe dans la tactique **Detect** (analyse du trafic / des tentatives de connexion) : repérer ~2000 tentatives de connexion vers une même machine en 23 secondes, c'est anormal et ça déclenche une alerte.
 
 
-#  Mission 2 — Choisir les parades d'un incident réel (Colonial Pipeline)
+#  Mission 2: Choisir les parades d'un incident réel (Colonial Pipeline)
 
 ## Le contexte de l'attaque
 
